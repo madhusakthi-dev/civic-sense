@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-glow: radial-gradient(rgba(2, 132, 199, 0.4), rgba(2, 132, 199, 0));
+  --secondary-glow: linear-gradient(to bottom right, rgba(2, 132, 199, 0), rgba(2, 132, 199, 0), rgba(34, 211, 238, 0.3));
+  --neon-cyan: #22d3ee;
+  --neon-blue: #0ea5e9;
+  --bg-dark: #0a0a0c;
+}
+
+body {
+  @apply bg-[#0a0a0c] text-slate-300;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism */
+.glass-panel {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+}
+
+.glass-card {
+  @apply bg-gradient-to-br from-white/10 to-transparent backdrop-blur-lg border border-white/10 rounded-3xl transition-all duration-300 hover:border-white/20;
+}
+
+/* Neon Glows */
+.neon-glow {
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5), 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+.neon-border {
+  @apply border border-cyan-500/30 shadow-[0_0_15px_rgba(6,182,212,0.1)];
+}
+
+.neon-btn {
+  @apply relative overflow-hidden bg-cyan-600 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 hover:bg-cyan-500 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] active:scale-95;
+}
+
+/* Custom Gradients */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-600;
+}
+
+.bg-mesh {
+  background-image: var(--primary-glow), var(--secondary-glow);
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
